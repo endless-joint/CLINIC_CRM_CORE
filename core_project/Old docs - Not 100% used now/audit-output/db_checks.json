@@ -1,0 +1,20 @@
+{
+  "source": "electron/db/schema.sql (static parse; no live DB opened - better-sqlite3 built for Electron, not system Node)",
+  "pragma_foreign_keys": "ON (set in schema.sql and initDb.ts)",
+  "table_count_from_schema": 24,
+  "tables": [
+    "specialties", "doctors", "services", "services_master", "lead_sources",
+    "patients", "appointments", "appointment_services", "invoices", "invoice_line_items",
+    "doctor_commissions", "payments", "users", "audit_log", "doctor_settlements",
+    "doctor_settlement_items", "commission_adjustments", "doctor_payouts",
+    "system_configuration", "system_printer_settings", "ledger_entries"
+  ],
+  "indexes_from_schema": [
+    "idx_doctor_settlement_items_commission_id (UNIQUE) ON doctor_settlement_items(commission_id)",
+    "idx_commission_adjustments_doctor_id ON commission_adjustments(doctor_id)",
+    "idx_commission_adjustments_linked_settlement_id ON commission_adjustments(linked_settlement_id)",
+    "idx_doctor_payouts_doctor_id ON doctor_payouts(doctor_id)",
+    "idx_doctor_payouts_settlement_id ON doctor_payouts(settlement_id)"
+  ],
+  "note": "initDb.ts adds more indexes at runtime (e.g. idx_appointments_patient_id, idx_payments_invoice_id). Sample DB in tests/ not used for this run; fixture DB not present."
+}

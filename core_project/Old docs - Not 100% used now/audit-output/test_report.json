@@ -1,0 +1,31 @@
+{
+  "acceptance_tests": {
+    "command": "npm run test:acceptance",
+    "result": "passed",
+    "passed": 5,
+    "failed": 0,
+    "output_summary": "Acceptance tests: 5 passed 0 failed"
+  },
+  "financial_integrity_tests": {
+    "command": "npm run test:financial",
+    "result": "failed",
+    "passed": 36,
+    "failed": 6,
+    "totalScenarios": 42,
+    "allPassed": false,
+    "failedScenarios": [
+      "Multi Payment Methods (scenarioId 8): status expected paid got partial; remaining_balance expected 0 got 500",
+      "Refund after multi service invoice (13): status expected partial got paid; remaining_balance expected 200 got 0",
+      "Doctor settlement generation (16): status expected paid got unpaid; remaining_balance expected 0 got 600",
+      "Refund after settlement creates adjustment (17): No negative commission_adjustments row found for refunded invoice",
+      "Outstanding balance validation (19): Outstanding report and doctor summary are inconsistent",
+      "Cannot pay with invalid method (38): Invalid payment method was accepted"
+    ],
+    "stack_traces_or_errors": [
+      "validateBackupFile failed: SqliteError: file is not a database (during test setup/teardown; non-fatal)"
+    ],
+    "source_file": "tests/output/financial_report.json",
+    "timestamp": "2026-02-26T01:16:08.893Z"
+  },
+  "note": "No npm test script; only test:acceptance and test:financial were run. Wallet-related scenarios passed with wallet_disabled (FEATURE_WALLET = false)."
+}

@@ -1,0 +1,24 @@
+  {
+    "filesModified": [
+      "electron/db/initDb.ts",
+      "electron/database.ts",
+      "electron/main.ts",
+      "tests/financial/financialIntegrityTest.ts"
+    ],
+    "dbMigrationsAdded": [
+      "payment_methods: CREATE TABLE IF NOT EXISTS with (id, name UNIQUE, is_active, created_at); ALTER ADD type, active, receiving_number, is_active; seed Cash/Card/Transfer when COUNT=0",
+      "users: default admin when no admin exists; ALTER ADD pin_hash, pin",
+      "initDb fallback path: payment_methods table + seed + default admin"
+    ],
+    "transactionsWrapped": [
+      "refundInvoicePayment",
+      "addPaymentToInvoice",
+      "closeShift",
+      "addPettyCashTransaction"
+    ],
+    "integrityGuardsAdded": true,
+    "healthCheckImplemented": true,
+    "testsExtended": true,
+    "errors": [],
+    "regressionRisk": "low"
+  }

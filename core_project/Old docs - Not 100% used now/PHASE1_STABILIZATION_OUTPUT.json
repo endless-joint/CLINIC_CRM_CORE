@@ -1,0 +1,7 @@
+{
+  "schemaStandardized": true,
+  "manualResetDependencyRemoved": true,
+  "allFinancialWritesAtomic": true,
+  "foreignKeysVerified": true,
+  "regressionRisk": "low"
+}

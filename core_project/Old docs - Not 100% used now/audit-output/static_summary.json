@@ -1,0 +1,75 @@
+{
+  "file_tree_summary": {
+    "repo_root": "d:\\ProjectCRM\\clinic-crm\\clinic-crm",
+    "max_depth_reported": 3,
+    "key_paths": [
+      "electron/main.ts", "electron/preload.ts", "electron/database.ts", "electron/db/initDb.ts", "electron/db/schema.sql",
+      "src/main.tsx", "src/App.tsx", "src/pages/Home.tsx", "src/components/*.tsx",
+      "tests/financial/financialIntegrityTest.ts", "tests/output/financial_report.json"
+    ],
+    "excluded": "node_modules, .git, release, dist, dist-electron"
+  },
+  "package_info": {
+    "package_manager": "npm",
+    "lockfile": "package-lock.json",
+    "lockfileVersion": 3,
+    "name": "clinic-crm",
+    "version": "0.0.0",
+    "type": "module",
+    "main": "dist-electron/main.js",
+    "scripts": ["dev", "build", "build:electron", "test:acceptance", "test:financial", "lint", "preview", "postinstall"],
+    "node_version": "from environment (Node v24.11.0 used for audit; Electron uses its bundled Node)"
+  },
+  "db_path_runtime": "path.join(app.getPath('userData'), 'clinic.db') => e.g. Windows: %APPDATA%/clinic-crm/clinic.db",
+  "ipc_handlers": [
+    "getSpecialties", "getDoctorsBySpecialty", "getServicesByDoctor", "getAllSpecialties", "createSpecialty", "updateSpecialty", "setSpecialtyActive", "deleteSpecialty",
+    "getAllDoctors", "getAllDoctorsBySpecialty", "createDoctor", "updateDoctor", "setDoctorActive", "deleteDoctor",
+    "getAllServices", "createService", "updateService", "setServiceActive", "deleteService",
+    "getAllAppointments", "getAppointmentServices", "getInvoiceByAppointmentId", "getAllInvoices", "getInvoiceById", "getInvoicesByPatientId",
+    "updateAppointment", "cancelAppointment", "refundInvoicePayment", "addPaymentToInvoice", "addPaymentToPatientBalance", "addPatient",
+    "app:checkReady", "crashLogger.report", "findPatientByMobileOrName", "createAppointment", "createAppointmentWithInvoiceAndPayment", "createPayment", "checkFollowUpEligibility",
+    "getLeadSources", "createLeadSource", "updateLeadSource", "deactivateLeadSource",
+    "getPaymentMethods", "getActivePaymentMethods", "createPaymentMethod", "updatePaymentMethod", "setPaymentMethodActive",
+    "getFinancialHealthSnapshot", "getDailyCashReport", "getDoctorPayoutReport", "getCashSafeSummaryReport", "getServiceProfitabilityReport", "getSpecialtyPerformanceReport",
+    "getNewVsReturningReport", "getPatientLTVReport", "getLeadSourceReport", "getDoctorRevenueReport", "getServiceRevenueReport", "getServicesMaster", "exportReportToCSV",
+    "generateDoctorSettlement", "finalizeDoctorSettlement", "payDoctorSettlement", "getDoctorSettlementHistoryReport", "getDoctorOutstandingCommissionReport",
+    "getCommissionAdjustmentsReport", "getPatientFinanceMetricsReport", "getCancellationAnalyticsReport", "getDoctorFinancialSummary", "getAuditLog",
+    "getCurrentOpenShift", "openShift", "closeShift", "calculateShiftExpectedBalance", "calculateShiftClosure", "addPettyCashTransaction",
+    "getShiftLiveSummary", "getCashSafeSummaryReportByShift", "getShiftClosureSummaryReport", "getCashDiscrepancyHistoryReport", "getShiftClosureForReceipt",
+    "getShiftsForAccounting", "getPettyCashForAccounting", "setAppointmentStatus", "setAppointmentWorkflowStatus", "addAppointment", "runFinancialIntegrityTest",
+    "getPatientLedger", "getPatientBalance", "getWalletTransactions", "getWalletBalance", "creditWallet", "debitWallet", "convertOverpaymentToWallet",
+    "getKpiSummary", "getAdminDashboardNumbers", "getPatients", "session.login", "session.loginWithPin", "session.logout", "session.getCurrent",
+    "crashLogger.getLatest", "getSystemConfiguration", "updateSystemConfiguration", "getSystemPrinterSettings", "updateSystemPrinterSettings",
+    "backupNow", "backup.getMetadata", "backup.selectFile", "backup.validate", "backup.restore", "getUsers", "addUser", "updateUser", "setUserActive", "setUserPin"
+  ],
+  "db_schema_objects": {
+    "tables_from_schema": ["specialties", "doctors", "services", "services_master", "lead_sources", "patients", "appointments", "appointment_services", "invoices", "invoice_line_items", "doctor_commissions", "payments", "users", "audit_log", "doctor_settlements", "doctor_settlement_items", "commission_adjustments", "doctor_payouts", "system_configuration", "system_printer_settings", "ledger_entries"],
+    "indexes_from_schema": ["idx_doctor_settlement_items_commission_id", "idx_commission_adjustments_doctor_id", "idx_commission_adjustments_linked_settlement_id", "idx_doctor_payouts_doctor_id", "idx_doctor_payouts_settlement_id"]
+  },
+  "todos": [],
+  "eslint_output": {
+    "summary": "30 problems (23 errors, 7 warnings)",
+    "errors": [
+      "electron/backup.ts:12 Unexpected any",
+      "electron/database.ts:1284 PAYMENT_METHODS unused (used as type only)",
+      "electron/database.ts:1718 prefer-const snapshotRows",
+      "electron/database.ts:3188,3261,3278 _filters unused",
+      "electron/database.ts:3572,3584 Unused eslint-disable",
+      "electron/services/backupService.ts:76,95,132,177 Unused eslint-disable",
+      "electron/services/crashLogger.ts:44 Unused eslint-disable",
+      "src/App.tsx:16 prefer-const unsub",
+      "src/components/AppointmentForm.tsx:25 any; 52 prefer-as-const; 63 err unused",
+      "src/components/ErrorBoundary.tsx:20,39 Unused eslint-disable",
+      "src/components/SmartPatientSearch.tsx:70,72 Unexpected any",
+      "tests/financial/financialIntegrityTest.ts:2237,2239 shiftId, invCountBefore unused"
+    ],
+    "warnings": [
+      "Login.tsx useEffect missing dependency username",
+      "NewAppointment.tsx useCallback missing dependency paymentMethod",
+      "ReceptionPatientActionsModal.tsx useCallback missing dependency onNavigate",
+      "SearchInput.tsx react-refresh/only-export-components",
+      "VisitWorkflowModal.tsx useCallback missing dependency handleSubmitPayment (x2)",
+      "LocaleContext.tsx react-refresh/only-export-components"
+    ]
+  }
+}

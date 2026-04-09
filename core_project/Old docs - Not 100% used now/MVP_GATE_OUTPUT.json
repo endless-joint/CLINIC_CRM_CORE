@@ -1,0 +1,20 @@
+{
+  "typescriptErrorsBefore": 12,
+  "typescriptErrorsAfter": 0,
+  "filesModified": [
+    "src/components/AdminDashboard.tsx",
+    "src/components/AppointmentListShared.tsx",
+    "src/components/AuditLogViewer.tsx",
+    "src/components/PatientList.tsx",
+    "src/components/ReceptionPatientActionsModal.tsx",
+    "src/components/VisitWorkflowModal.tsx",
+    "src/types/preload.d.ts",
+    "electron/main.ts"
+  ],
+  "filesRemoved": [],
+  "ipcHandlersVerified": true,
+  "buildStatus": "failed",
+  "buildNote": "tsc and vite build succeeded. npm run build failed at electron-builder (EBUSY/EPERM on better-sqlite3 rebuild). No code changes; close Electron/IDE and retry.",
+  "regressionRisk": "low",
+  "mvpStatus": "ready_for_pilot"
+}

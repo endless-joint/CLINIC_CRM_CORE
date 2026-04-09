@@ -1,0 +1,428 @@
+{
+  "timestamp": "2026-04-02T02:45:49.230Z",
+  "allPassed": false,
+  "totalScenarios": 42,
+  "passedCount": 39,
+  "failedCount": 3,
+  "scenarioResults": [
+    {
+      "scenarioId": 1,
+      "scenarioName": "Full Payment Visit",
+      "expectedStatus": "paid",
+      "actualStatus": "paid",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "actualFinalTotal": 500,
+      "result": "PASS",
+      "invoiceId": 674
+    },
+    {
+      "scenarioId": 1.5,
+      "scenarioName": "Full payment then refund",
+      "expectedStatus": "partial",
+      "actualStatus": "partial",
+      "expectedBalance": 200,
+      "actualBalance": 200,
+      "actualFinalTotal": 500,
+      "result": "PASS",
+      "invoiceId": 675
+    },
+    {
+      "scenarioId": 2,
+      "scenarioName": "Partial Payment",
+      "expectedStatus": "partial",
+      "actualStatus": "partial",
+      "expectedBalance": 600,
+      "actualBalance": 600,
+      "actualFinalTotal": 1000,
+      "result": "PASS",
+      "invoiceId": 676
+    },
+    {
+      "scenarioId": 3,
+      "scenarioName": "Installment Completion",
+      "expectedStatus": "paid",
+      "actualStatus": "paid",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "actualFinalTotal": 1000,
+      "result": "PASS",
+      "invoiceId": 677
+    },
+    {
+      "scenarioId": 4,
+      "scenarioName": "Overpayment",
+      "expectedStatus": "overpaid",
+      "actualStatus": "overpaid",
+      "expectedBalance": -300,
+      "actualBalance": -300,
+      "actualFinalTotal": 700,
+      "result": "PASS",
+      "invoiceId": 678
+    },
+    {
+      "scenarioId": 5,
+      "scenarioName": "Cancellation WITHOUT refund",
+      "expectedStatus": "overpaid",
+      "actualStatus": "overpaid",
+      "expectedBalance": -600,
+      "actualBalance": -600,
+      "expectedFinalTotal": 0,
+      "actualFinalTotal": 0,
+      "result": "PASS",
+      "invoiceId": 679,
+      "appointmentId": 718
+    },
+    {
+      "scenarioId": 6,
+      "scenarioName": "Cancellation WITH refund",
+      "expectedStatus": "paid",
+      "actualStatus": "paid",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "expectedFinalTotal": 0,
+      "actualFinalTotal": 0,
+      "result": "PASS",
+      "invoiceId": 680,
+      "appointmentId": 719
+    },
+    {
+      "scenarioId": 7,
+      "scenarioName": "Discount Validation",
+      "expectedStatus": "throws error",
+      "actualStatus": "threw error",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 8,
+      "scenarioName": "Multi Payment Methods",
+      "expectedStatus": "paid",
+      "actualStatus": "paid",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "actualFinalTotal": 1000,
+      "result": "PASS",
+      "invoiceId": 681
+    },
+    {
+      "scenarioId": 9,
+      "scenarioName": "Refund Linked To Original Payment",
+      "expectedStatus": "partial (linked)",
+      "actualStatus": "partial (linked)",
+      "expectedBalance": 200,
+      "actualBalance": 200,
+      "result": "PASS",
+      "invoiceId": 682
+    },
+    {
+      "scenarioId": 10,
+      "scenarioName": "Shift open → payment → petty cash → refund → shift close",
+      "expectedStatus": "drawer balanced, locked",
+      "actualStatus": "drawer balanced, locked",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 11,
+      "scenarioName": "Multi service invoice",
+      "expectedStatus": "paid",
+      "actualStatus": "paid",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "actualFinalTotal": 300,
+      "result": "PASS",
+      "invoiceId": 684
+    },
+    {
+      "scenarioId": 12,
+      "scenarioName": "Multi doctor invoice",
+      "expectedStatus": "overpaid",
+      "actualStatus": "overpaid",
+      "expectedBalance": -100,
+      "actualBalance": -100,
+      "actualFinalTotal": 400,
+      "result": "PASS",
+      "invoiceId": 685
+    },
+    {
+      "scenarioId": 13,
+      "scenarioName": "Refund after multi service invoice",
+      "expectedStatus": "partial",
+      "actualStatus": "partial",
+      "expectedBalance": 200,
+      "actualBalance": 200,
+      "actualFinalTotal": 700,
+      "result": "PASS",
+      "invoiceId": 686
+    },
+    {
+      "scenarioId": 14,
+      "scenarioName": "Commission recalculation validation",
+      "expectedStatus": "paid",
+      "actualStatus": "paid",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "actualFinalTotal": 600,
+      "result": "PASS",
+      "invoiceId": 687
+    },
+    {
+      "scenarioId": 15,
+      "scenarioName": "Service report totals validation",
+      "expectedStatus": "ok",
+      "actualStatus": "ok",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 16,
+      "scenarioName": "Doctor settlement generation",
+      "expectedStatus": "draft",
+      "actualStatus": "draft",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "actualFinalTotal": 0,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 17,
+      "scenarioName": "Refund after settlement creates adjustment",
+      "expectedStatus": "adjustment_created",
+      "actualStatus": "no_adjustment",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "FAIL",
+      "mismatchDetails": "No negative commission_adjustments row found for refunded invoice",
+      "invoiceId": 689
+    },
+    {
+      "scenarioId": 18,
+      "scenarioName": "Doctor payout ledger entry validation",
+      "expectedStatus": "payout_recorded",
+      "actualStatus": "payout_recorded",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 19,
+      "scenarioName": "Outstanding balance validation",
+      "expectedStatus": "consistent",
+      "actualStatus": "mismatch",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "FAIL",
+      "mismatchDetails": "Outstanding report and doctor summary are inconsistent"
+    },
+    {
+      "scenarioId": 20,
+      "scenarioName": "Arabic receipt rendering validation",
+      "expectedStatus": "receipt_info_ok",
+      "actualStatus": "receipt_info_ok",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS",
+      "invoiceId": 691
+    },
+    {
+      "scenarioId": 21,
+      "scenarioName": "Patient ledger correctness",
+      "expectedStatus": "ok",
+      "actualStatus": "ok",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 22,
+      "scenarioName": "Report totals reconciliation",
+      "expectedStatus": "ok",
+      "actualStatus": "ok",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 23,
+      "scenarioName": "Convert overpayment to wallet",
+      "expectedStatus": "converted",
+      "actualStatus": "wallet_disabled",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS",
+      "mismatchDetails": "Wallet feature disabled (FEATURE_WALLET = false)"
+    },
+    {
+      "scenarioId": 24,
+      "scenarioName": "Debit wallet to pay invoice",
+      "expectedStatus": "ok",
+      "actualStatus": "wallet_disabled",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS",
+      "mismatchDetails": "Wallet feature disabled (FEATURE_WALLET = false)"
+    },
+    {
+      "scenarioId": 25,
+      "scenarioName": "Prevent overdraft",
+      "expectedStatus": "rejected",
+      "actualStatus": "wallet_disabled",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS",
+      "mismatchDetails": "Wallet feature disabled (FEATURE_WALLET = false)"
+    },
+    {
+      "scenarioId": 26,
+      "scenarioName": "Wallet transaction history on invoice/receipt",
+      "expectedStatus": "ok",
+      "actualStatus": "ok",
+      "expectedBalance": 250,
+      "actualBalance": 250,
+      "result": "PASS",
+      "invoiceId": 692
+    },
+    {
+      "scenarioId": 27,
+      "scenarioName": "Closure with mismatch note",
+      "expectedStatus": "locked, diff 10",
+      "actualStatus": "locked, diff 10",
+      "expectedBalance": 10,
+      "actualBalance": 10,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 27.5,
+      "scenarioName": "Closure with negative counted cash",
+      "expectedStatus": "locked, diff -600",
+      "actualStatus": "locked, diff -600",
+      "expectedBalance": -600,
+      "actualBalance": -600,
+      "result": "PASS",
+      "invoiceId": 694
+    },
+    {
+      "scenarioId": 28,
+      "scenarioName": "Locked shift mutation rejection",
+      "expectedStatus": "rejected",
+      "actualStatus": "rejected",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 29,
+      "scenarioName": "Admin override audit creation",
+      "expectedStatus": "created",
+      "actualStatus": "created",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 30,
+      "scenarioName": "Backup creation & validation",
+      "expectedStatus": "ok",
+      "actualStatus": "ok",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 31,
+      "scenarioName": "Backup validation rejection",
+      "expectedStatus": "rejected",
+      "actualStatus": "rejected",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 34,
+      "scenarioName": "Smoke — open shift, visit, complete, close with negative counted",
+      "expectedStatus": "ok",
+      "actualStatus": "ok",
+      "expectedBalance": -50,
+      "actualBalance": -50,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 32,
+      "scenarioName": "Configuration persistence (clinic header)",
+      "expectedStatus": "persisted",
+      "actualStatus": "persisted",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 33,
+      "scenarioName": "Session provider current user selection",
+      "expectedStatus": "session_respected",
+      "actualStatus": "session_respected",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 35,
+      "scenarioName": "Cannot add duplicate payment method",
+      "expectedStatus": "rejected",
+      "actualStatus": "rejected",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 36,
+      "scenarioName": "Cannot add duplicate user",
+      "expectedStatus": "rejected",
+      "actualStatus": "rejected",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 37,
+      "scenarioName": "Cannot login inactive user",
+      "expectedStatus": "USER_INACTIVE",
+      "actualStatus": "USER_INACTIVE",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 38,
+      "scenarioName": "Cannot pay with invalid method",
+      "expectedStatus": "rejected",
+      "actualStatus": "accepted",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "FAIL",
+      "mismatchDetails": "Invalid payment method was accepted"
+    },
+    {
+      "scenarioId": 39,
+      "scenarioName": "Transaction rollback / no partial writes",
+      "expectedStatus": "atomic",
+      "actualStatus": "atomic",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS"
+    },
+    {
+      "scenarioId": 40,
+      "scenarioName": "Cannot close shift twice",
+      "expectedStatus": "rejected",
+      "actualStatus": "rejected",
+      "expectedBalance": 0,
+      "actualBalance": 0,
+      "result": "PASS"
+    }
+  ],
+  "errors": []
+}
